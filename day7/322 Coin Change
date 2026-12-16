@@ -1,0 +1,29 @@
+1---------RECURSION [But not submittable]
+class Solution {
+    public int coinChange(int[] coins, int amount) {
+        int recursivecall = mincoins(coins, amount);
+        return (recursivecall == Integer.MAX_VALUE)?-1: recursivecall;
+
+    }
+
+    public int mincoins(int[] coins, int amount){
+        
+        if(amount==0) return 0;
+        if(amount<0) return Integer.MAX_VALUE;
+
+        int min = Integer.MAX_VALUE;
+        
+        for(int i =0; i<coins.length; i++){
+            int coin = coins[i];
+            
+              int recursivecall= mincoins(coins, amount-coin);
+            
+            if(recursivecall != Integer.MAX_VALUE){
+                min = Math.min(recursivecall+1, min);
+            }
+        }
+        return min;
+    }
+}
+
+//recursivecall+1 ---- +1 KYUNKI last recursion pe amount negative ho jayegi 
